@@ -44,13 +44,14 @@ npm run db:types
 
 Jika `docker` tidak dikenali atau `npm run db:start` gagal:
 
-1. Pasang Docker Desktop untuk Windows, termasuk opsi WSL2.
-2. Restart komputer jika installer memintanya.
-3. Buka Docker Desktop dan tunggu sampai status engine running.
-4. Tutup terminal, buka lagi, lalu coba `docker --version`.
-5. Jika Docker sudah terpasang tetapi perintah tidak dikenali, tambahkan `C:\Program Files\Docker\Docker\resources\bin` ke PATH.
-6. Jalankan ulang `npm run db:start`, lalu `npm run db:reset` dan `npm run db:types`.
-7. Jangan melewati RLS dan jangan menulis `database.types.ts` secara manual. RLS sudah ada di migrasi; yang belum bisa dijalankan hanya penerapan ke database lokal.
+1. Buka PowerShell **sebagai Administrator**, lalu jalankan `wsl --install`. Restart komputer jika diminta.
+2. Setelah masuk lagi, buka PowerShell biasa dan pastikan `wsl --status` tidak lagi bilang WSL belum terpasang.
+3. Pasang Docker Desktop, misalnya dengan `winget install Docker.DockerDesktop`. Pilih backend WSL 2.
+4. Buka Docker Desktop dan tunggu sampai status engine running.
+5. Tutup terminal, buka lagi, lalu coba `docker --version`.
+6. Jika Docker terpasang untuk semua pengguna tetapi perintah tidak dikenali, tambahkan `C:\Program Files\Docker\Docker\resources\bin` ke PATH. Jika terpasang per pengguna, cek `%LOCALAPPDATA%\Programs\DockerDesktop\resources\bin`.
+7. Jalankan ulang `npm run db:start`, lalu `npm run db:reset` dan `npm run db:types`.
+8. Jangan melewati RLS dan jangan menulis `database.types.ts` secara manual. RLS sudah ada di migrasi; yang belum bisa dijalankan hanya penerapan ke database lokal.
 
 ## Tabel dan policy
 
