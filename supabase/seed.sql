@@ -1,0 +1,1 @@
+-- Seed MVP Arah kosong. Data portofolio dibuat pengguna setelah login.
