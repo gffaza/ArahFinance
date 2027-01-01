@@ -1,0 +1,57 @@
+---
+description: Konvensi inti Arah untuk stack, UI, uang, tanggal, server, keamanan, dan batas MVP
+alwaysApply: true
+---
+
+# Arah — konvensi project
+
+Arah adalah aplikasi web mobile-first untuk keputusan investasi pribadi berdasarkan data, portofolio sendiri, dan catatan alasan. Ikuti `docs/PRD.md` untuk ruang lingkup fitur. Brief ada di `docs/BRIEF.md`. Jangan menambah fitur di luar MVP tanpa diminta.
+
+`homey-main/` hanya referensi arsitektur. Jangan mengubah file di `homey-main/`. Arah dikerjakan sebagai salinan yang domain dan tampilannya diganti.
+
+## Stack
+
+- Next.js App Router, TypeScript strict, Tailwind CSS, shadcn/ui, Supabase, Zod.
+- Pakai App Router saja. Jangan menambah Pages Router.
+- Jangan memilih library di luar brief dan PRD tanpa diminta.
+
+## UI dan bahasa
+
+- Mobile-first: desain mulai lebar 375px. Kontrol interaktif minimal 44×44px. Tombol + minimal 56×56px.
+- Semua teks UI dalam Bahasa Indonesia: label, tombol, pesan error, empty state, konfirmasi, dan disclaimer.
+- Styling boleh berbeda dari Homey, selama angka portofolio mudah dibaca dan kontras cukup di 375px.
+- Briefing 2x sehari adalah pemantauan. Jangan menampilkan perintah trading otomatis.
+
+## Uang dan tanggal
+
+- Simpan nilai portofolio dan uang sebagai integer rupiah. Jangan simpan desimal atau float untuk nilai rupiah.
+- Tampilkan uang dengan `Intl.NumberFormat` locale `id-ID` (contoh: `Rp15.000`).
+- Semua logika tanggal, termasuk “hari ini”, slot briefing, minggu berjalan, dan bulan berjalan, memakai zona waktu `Asia/Jakarta`.
+- Briefing pagi tersedia mulai 07.00. Briefing sore tersedia mulai 16.30.
+
+## Data pasar
+
+- Setiap angka pasar wajib menampilkan sumber dan waktu update.
+- Utamakan Bank Indonesia, BPS, IDX, PHEI, serta NAB dari manajer investasi atau bank kustodian.
+- Kartu bagikan menyembunyikan nominal secara default. Nominal hanya tampil jika pengguna memilih “Tampilkan nominal”.
+- Kartu bagikan wajib memuat disclaimer bahwa itu catatan pribadi, bukan rekomendasi investasi.
+
+## Arsitektur
+
+- Server Components secara default. `'use client'` hanya untuk interaktivitas, hook, atau API browser.
+- Mutasi data lewat Server Actions. Validasi input dengan Zod di server sebelum menulis data.
+- Jangan fetch data di `useEffect` jika Server Component bisa melakukannya.
+- Menyimpan keputusan tidak boleh mengubah posisi portofolio secara otomatis.
+- Aplikasi tidak mengeksekusi transaksi ke broker.
+
+## Keamanan
+
+- Setiap tabel database wajib Row Level Security. Pemilik hanya boleh melihat dan mengubah data ruang pribadinya.
+- Satu akun hanya satu portofolio. Data akun A tidak boleh terlihat oleh akun B.
+- Jangan pernah menaruh secret key di client. Service role dan secret hanya di server.
+- Jangan percaya `portfolio_id` atau identitas ruang dari client; ambil dari keanggotaan di server.
+
+## Library dan komunikasi
+
+- Sebelum memakai API sebuah library, cek dokumentasi resmi versi yang terpasang di project.
+- Setelah mengubah kode atau konfigurasi, jelaskan perubahan secara singkat untuk developer pemula: apa yang berubah, di mana, dan kenapa.
