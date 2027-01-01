@@ -20,4 +20,10 @@ npm run dev
 
 Buka [http://localhost:3000](http://localhost:3000).
 
+Unit test helper uang dan tanggal:
+
+```bash
+npm test
+```
+
 Folder `homey-main/` hanya referensi arsitektur dan tidak dijalankan sebagai aplikasi Arah.
